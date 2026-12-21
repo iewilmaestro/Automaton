@@ -1,0 +1,6 @@
+# Abaikan seluruh folder data
+data/
+data/**
+
+# Opsional: file template
+bots/template.php
