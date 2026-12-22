@@ -41,7 +41,7 @@ foreach ($botFiles as $i => $file) {
     ];
 }
 
-$ui = new UI(['Total Bot'], autoRender: false);
+$ui = new UI(['Total Bot'], autoRender: true);
 $ui->title = 'AUTOMATON';
 $ui->addStatistik('Total Bot', count($bots), false, 'cyan', false);
 
@@ -79,5 +79,5 @@ $botData   = $selected;
 $ui->setMenu([], false);
 $ui->addStatistik('Bot', $selected['name'], false, 'green', false);
 $ui->addLog("Menjalankan {$selected['name']}", 'green');
-
+$ui->removeStatistik('Total Bot', false);
 require $selected['script'];

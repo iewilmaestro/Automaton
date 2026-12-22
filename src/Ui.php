@@ -124,6 +124,37 @@ final class UI
         }
     }
 
+    public function removeStatistik(string $label, ?bool $render = null): void
+    {
+        $key = strtoupper(trim($label));
+        if ($key === '' || !isset($this->index[$key])) {
+            return;
+        }
+
+        $target = $this->index[$key];
+        $targetRow = $target['row'];
+        $targetCol = $target['col'];
+
+        unset($this->rows[$targetRow][$targetCol]);
+        $this->rows[$targetRow] = array_values($this->rows[$targetRow]);
+
+        if ($this->rows[$targetRow] === []) {
+            unset($this->rows[$targetRow]);
+            $this->rows = array_values($this->rows);
+        }
+
+        // Rebuild index agar posisi row/col tetap sinkron
+        $this->index = [];
+        foreach ($this->rows as $rIdx => $rowItems) {
+            foreach ($rowItems as $cIdx => $item) {
+                $this->index[strtoupper($item['label'])] = ['row' => $rIdx, 'col' => $cIdx];
+            }
+        }
+
+        if ($render ?? $this->autoRender) {
+            $this->render($this->lastCountdown);
+        }
+    }
     public function addLog(string $msg, string $color = 'green', ?bool $render = null): void
     {
         $jam = date('H:i:s');
@@ -379,11 +410,7 @@ final class UI
 
         $lines[] = $bottomLine;
 		
-		if($this->shoCtrl){
-			$lines[] = ' ' . ANSI::DIM . 'Tekan Ctrl+C untuk keluar' . ANSI::RESET;
-		}else{
-			$lines[] = ' ';
-		}
+        $lines[] = ' ';
         $frame = "\033[H" . implode("\n", $lines) . "\033[J";
         fwrite(STDOUT, $frame);
         fflush(STDOUT);
