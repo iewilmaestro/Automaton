@@ -19,16 +19,19 @@ final class Requests
     private ?string $lastBody = null;
     private int $lastStatus = 0;
 
-    public function __construct(string $cookieJar, ?string $proxy = null, array $defaultHeaders = [])
+    public function __construct(string $cookieJar = '', ?string $proxy = null, array $defaultHeaders = [])
     {
-        $this->cookieJar = $cookieJar;
-        $this->proxy = $proxy;
-        $this->defaultHeaders = $defaultHeaders;
+        if($cookieJar) {
+            $this->cookieJar = $cookieJar;
+            $this->proxy = $proxy;
+            $this->defaultHeaders = $defaultHeaders;
 
-        $dir = dirname($cookieJar);
-        if ($dir !== '' && $dir !== '.' && !is_dir($dir)) {
-            mkdir($dir, 0777, true);
+            $dir = dirname($cookieJar);
+            if ($dir !== '' && $dir !== '.' && !is_dir($dir)) {
+                mkdir($dir, 0777, true);
+            }
         }
+        
     }
 
     /**

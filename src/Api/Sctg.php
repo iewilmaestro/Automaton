@@ -9,7 +9,12 @@ class Sctg {
 	
 	public $url;
 	
-	function __construct($apikey)
+	public string $provider = 'xevil';
+	public int $maxWait = 300;
+	public int $pollInterval = 20;
+	public ?object $ui = null;
+
+	function __construct($apikey, $ui = 0)
 	{
 		$this->url = "https://sctg.xyz/";
 		$this->apikey = $apikey."|SOFTID1204538927";
@@ -17,6 +22,9 @@ class Sctg {
 		$this->maxWait = 300; // 5 mnit
 		$this->pollInterval = 20; 
 		$this->getbalance = $this->getbalance();
+		if($ui){
+			$this->ui = $ui;
+		}
 	}
 	// private function
 	private function cek(array $fields)
@@ -121,7 +129,11 @@ class Sctg {
 			}
 			$request = $get_res['request'] ?? '';
 			if ($request === "CAPCHA_NOT_READY") {
-				$this->wait($this->pollInterval, "wait {$data['method']}");
+				if($this->ui){
+					$this->ui->cooldown($this->pollInterval, "wait {$data['method']}");
+				}else{
+					$this->wait($this->pollInterval, "wait {$data['method']}");
+				}
 				continue;
 			}
 			if (!empty($get_res['status'])) {
