@@ -108,6 +108,8 @@ if (!is_dir($selected['data_dir'])) {
 Func::$globalDir  = $dataDir;
 Func::$configFile = $selected['config'];
 
+Cloudflare::$Tempfile = $selected['data_dir'] . '/cf.py';
+
 $cookieJar = $selected['cookie_jar'];
 $botData   = $selected;
 

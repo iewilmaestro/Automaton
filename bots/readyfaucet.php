@@ -1,5 +1,8 @@
 <?php
 
+
+$ui->addLog('Skript sudah tidak support', 'red');
+exit;
 const host = "https://readyfaucets.com/";
 const refflink = "https://readyfaucets.com/?ref=0npcvhnt";
 $ui->title = 'READYFAUCET';
@@ -17,8 +20,7 @@ $user_agent = Func::save('user_agent');
 $req = new Requests();
 $req->useCookie = false;
 $req->defaultHeaders = [
-    "accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-    "accept-language: en-US,en;q=0.9",
+    "content-type: application/json",
     "Cookie: " . $cookie,
     "User-Agent: " . $user_agent,
 ];
@@ -104,6 +106,8 @@ while(true){
     $ui->addStatistik('Balance', $balance);
     $ui->addStatistik('Energy', $r['energy']);
     $ui->addStatistik('EarnToday', $earnedToday);
+
+    
     /**
      *  Claim Faucet
      */
@@ -152,6 +156,7 @@ while(true){
         $ui->cooldown(2);
 
         $ui->addStatistik('Status', "Captcha solving...");
+        $sctg->pageurl = host."faucet";
         $captcha = $sctg->getResult("turnstile");
         if(!$captcha){
             $ui->addLog('Captcha failed', 'red');
@@ -175,6 +180,8 @@ while(true){
             $cooldown['faucet'] = 5*60;
             $next['faucet'] = time() + $cooldown['faucet'];
         }else{
+            print_r($post_claim);
+            exit;
             $ui->addStatistik('Status', "Claim failed");
             $ui->addLog('Claim failed', 'red');
         }
@@ -218,6 +225,9 @@ while(true){
             if($post_scratch["ok"]){
                 $amm = toUsd($post_scratch['amount'], $r['coin'], $r['scale']);
                 $ui->addLog('Scratch ' . $amm, 'green');
+            }else{
+                print_r($post_scratch);
+                exit;
             }
             $cooldown['scratch'] = 900;
             $next['scratch'] = time()+900;

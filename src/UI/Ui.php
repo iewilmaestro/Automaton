@@ -6,8 +6,8 @@ final class UI
 
     /** @var array<string, string> */
     public array $info = [
-        'Author'   => 'iewilmaestro',
-        'Youtube'  => 'yt.com/@iewil',
+        'Author'   => 'iewil',
+        'Youtube'  => 'yt.com/@-',
         'Telegram' => 't.me/fat9ght',
     ];
 
@@ -219,7 +219,7 @@ final class UI
 
             $this->addStatistik('Status', "{$label} ({$timeStr})", false, 'yellow', false);
             $this->lastStatusRendered = $statusHtml;
-            $this->render('');
+            $this->render($this->lastCountdown);
 
             $i++;
             usleep($this->cooldownSleepUs);
@@ -410,8 +410,7 @@ final class UI
 
         $lines[] = $bottomLine;
 		
-        $lines[] = ' ';
-        $frame = "\033[H" . implode("\n", $lines) . "\033[J";
+        $frame = "\033[H" . implode("\n", $lines) . "\033[J\n";
         fwrite(STDOUT, $frame);
         fflush(STDOUT);
     }

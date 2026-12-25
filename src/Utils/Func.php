@@ -109,4 +109,40 @@ final class Func
 
         return true;
     }
+
+    public static function replace(string $key, mixed $value, ?string $fileName = null): mixed
+    {
+        $key = trim($key);
+        if ($key === '') {
+            return null;
+        }
+
+        $file = $fileName !== null && trim($fileName) !== ''
+            ? trim($fileName)
+            : self::$configFile;
+
+        $dir = dirname($file);
+        if ($dir !== '' && $dir !== '.' && !is_dir($dir)) {
+            mkdir($dir, 0777, true);
+        }
+
+        $config = [];
+        if (is_file($file)) {
+            $decoded = json_decode((string) file_get_contents($file), true);
+            if (is_array($decoded)) {
+                $config = $decoded;
+            }
+        }
+
+        unset($config[$key]);
+        $config[$key] = $value;
+
+        file_put_contents(
+            $file,
+            (string) json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+            LOCK_EX
+        );
+
+        return $value;
+    }
 }
